@@ -102,7 +102,7 @@ for package in luci-app-adguardhome; do
     echo "PASS: $package LuCI build version uses Git revision $version"
 done
 for package in \
-    luci-app-homeproxy luci-app-openclash nikki luci-app-nikki mihomo-meta \
+    luci-app-homeproxy luci-app-openclash \
     ddns-go luci-app-ddns-go luci-app-cloudflarespeedtest netdata luci-app-netdata \
     msd_lite luci-app-msd_lite; do
     [[ ! -e "custom_feed/$package" ]]
