@@ -86,7 +86,7 @@ install_custom_feed() {
         v2dat adguardhome \
         taskd luci-lib-xterm luci-lib-taskd \
         lucky luci-app-lucky luci-app-amlogic \
-        oaf open-app-filter luci-app-oaf easytier luci-app-easytier \
+        easytier luci-app-easytier \
         cups luci-app-cupsd
     )
     local required_feed_dirs=(
@@ -94,8 +94,8 @@ install_custom_feed() {
         luci-app-netwiz luci-app-adguardhome luci-app-mosdns geo2txt
         luci-app-passwall
         nikki luci-app-nikki mihomo-meta
-        open-app-filter luci-app-oaf lucky luci-app-lucky luci-app-easytier
-        luci-app-emmc-health luci-app-airoha-npu
+        oaf open-app-filter luci-app-oaf lucky luci-app-lucky luci-app-easytier
+        luci-app-emmc-health luci-app-airoha-npu luci-app-usteer-plus
     )
     local custom_feed_sources=()
     local missing_feed_dirs=()
@@ -117,6 +117,7 @@ install_custom_feed() {
     custom_feed_sources=(
         "Openwrt-Passwall/openwrt-passwall-packages|https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git|main|tcping"
         "kenzok8/small-package|https://github.com/kenzok8/small-package.git||${base_custom_feed_packages[*]}"
+        "destan19/OpenAppFilter|https://github.com/destan19/OpenAppFilter.git|master|oaf open-app-filter luci-app-oaf"
         "huchd0/luci-app-netwiz|https://github.com/huchd0/luci-app-netwiz.git|master|luci-app-netwiz"
         "sbwml/luci-app-mosdns|https://github.com/sbwml/luci-app-mosdns.git|v5|mosdns luci-app-mosdns geo2txt"
         "Openwrt-Passwall/openwrt-passwall|https://github.com/Openwrt-Passwall/openwrt-passwall.git|main|luci-app-passwall"
@@ -155,6 +156,11 @@ install_custom_feed() {
     fi
 
     if ! sync_repo_root_package_to_feed_dir "https://github.com/rchen14b/luci-app-airoha-npu.git" "main" "$custom_feed_dir" "rchen14b/luci-app-airoha-npu" "luci-app-airoha-npu"; then
+        rm -rf "$custom_feed_dir"
+        return 1
+    fi
+
+    if ! sync_repo_root_package_to_feed_dir "https://github.com/ZqinKing/luci-app-usteer-plus.git" "" "$custom_feed_dir" "ZqinKing/luci-app-usteer-plus" "luci-app-usteer-plus"; then
         rm -rf "$custom_feed_dir"
         return 1
     fi
