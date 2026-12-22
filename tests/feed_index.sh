@@ -40,7 +40,7 @@ endef
 EOF
 }
 
-for name in adguardhome emmc airoha tcping; do
+for name in adguardhome emmc airoha usteer tcping; do
     git init -q -b main "$WORK/repos/$name"
     case "$name" in
         adguardhome)
@@ -50,6 +50,7 @@ for name in adguardhome emmc airoha tcping; do
             cp "$ROOT/tests/fixtures/tcping.Makefile" "$WORK/repos/tcping/tcping/Makefile" ;;
         emmc) make_package luci-app-emmc-health "$WORK/repos/$name" ;;
         airoha) make_package luci-app-airoha-npu "$WORK/repos/$name" ;;
+        usteer) make_package luci-app-usteer-plus "$WORK/repos/$name" ;;
     esac
     git -C "$WORK/repos/$name" add .
     git -C "$WORK/repos/$name" -c user.name=QA -c user.email=qa@example.invalid commit -qm snapshot
@@ -62,6 +63,7 @@ git_retry() {
             https://github.com/ZqinKing/luci-app-adguardhome.git) name=adguardhome ;;
             https://github.com/adminchenyu/eMMC-Health.git) name=emmc ;;
             https://github.com/rchen14b/luci-app-airoha-npu.git) name=airoha ;;
+            https://github.com/ZqinKing/luci-app-usteer-plus.git) name=usteer ;;
             https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git) name=tcping ;;
             https://*) echo "Unexpected network access: ${args[$i]}" >&2; return 1 ;;
             *) continue ;;
@@ -102,7 +104,7 @@ for package in luci-app-adguardhome; do
     echo "PASS: $package LuCI build version uses Git revision $version"
 done
 for package in \
-    luci-app-homeproxy luci-app-openclash \
+    luci-app-homeproxy luci-app-openclash nikki luci-app-nikki mihomo-meta \
     ddns-go luci-app-ddns-go luci-app-cloudflarespeedtest netdata luci-app-netdata \
     msd_lite luci-app-msd_lite; do
     [[ ! -e "custom_feed/$package" ]]
